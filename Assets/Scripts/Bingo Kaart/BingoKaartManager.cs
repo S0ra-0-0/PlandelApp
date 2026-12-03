@@ -5,7 +5,8 @@ using UnityEngine.UI;
 public class BingoKaartManager : MonoBehaviour
 {
     public static BingoKaartManager instance;
-    private int bingoSeed = 2;
+    private int bingoSeed = 0;
+
     [SerializeField] private List<GameObject> bingoKaartCards;
     [SerializeField] private List<Sprite> backUpBingoKaartTextures;
 
@@ -38,12 +39,6 @@ public class BingoKaartManager : MonoBehaviour
         }
         
         Debug.Log(bingoSeed);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     public void ChangeSeed(int seed)

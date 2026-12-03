@@ -12,6 +12,10 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private List<GameObject> notificationUI;
 
+    [SerializeField] private List<GameObject> trash_Bingo_Card;
+
+    [SerializeField] private List<GameObject> Plant_Bingo_Card;
+
     [Header("Setting Stats")]
     private bool settingsState;
 
@@ -19,6 +23,13 @@ public class GameManager : MonoBehaviour
 
     private bool Notifications;
 
+    private enum bingo_Card_State
+    {
+        trash_Bingo_Card,
+        plant_Bingo_Card
+    };
+
+    private bingo_Card_State bingo_State;
 
 
     private void Awake()
@@ -31,17 +42,6 @@ public class GameManager : MonoBehaviour
         {
             Destroy(instance);
         }
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
 
     public void Settings()
@@ -63,6 +63,27 @@ public class GameManager : MonoBehaviour
                 settingsUI[i].SetActive(false);
             }
             settingsState = false;
+        }
+    }
+    public void SwitchBingoCard()
+    {
+       if(bingo_State == bingo_Card_State.trash_Bingo_Card)
+        {
+            bingo_State = bingo_Card_State.plant_Bingo_Card;
+            for (int i = 0; i < trash_Bingo_Card.Count; i++)
+            {
+                trash_Bingo_Card[i].SetActive(false);
+                Plant_Bingo_Card[i].SetActive(true);
+            }
+        }
+        else
+        {
+            bingo_State = bingo_Card_State.trash_Bingo_Card;
+            for (int i = 0; i < Plant_Bingo_Card.Count; i++)
+            {
+                Plant_Bingo_Card[i].SetActive(false);
+                trash_Bingo_Card[i].SetActive(true);
+            }
         }
     }
 

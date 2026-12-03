@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -45,5 +44,10 @@ public class Utilitis : MonoBehaviour
     public void NotificationsOff()
     {
         GameManager.instance.NotificationStatusOff();
+    }
+
+    public void SwitchBingoCard()
+    {
+        GameManager.instance.SwitchBingoCard();
     }
 }
