@@ -7,6 +7,8 @@ public class BingoKaartManager : MonoBehaviour
     public static BingoKaartManager instance;
     private int bingoSeed = 0;
 
+    private int amountOfBingos;
+
     [SerializeField] private List<GameObject> bingoKaartCards;
     [SerializeField] private List<Sprite> backUpBingoKaartTextures;
 
@@ -63,4 +65,8 @@ public class BingoKaartManager : MonoBehaviour
         Debug.Log(bingoSeed);
     }
 
+    public void IncreaseAmountOfBingo()
+    {
+        amountOfBingos += 1;
+    }
 }
